@@ -25,6 +25,7 @@ model User {
   incomes           Income[]
   expenses          Expense[]
   creditCardDebts   CreditCardDebt[]
+  loans             Loan[]
   appSettings       AppSettings?
 }
 
@@ -238,6 +239,43 @@ model Expense {
   @@unique([expenseStreamId, date])
   @@index([userId])
   @@index([date])
+}
+
+/// How often a loan payment is made.
+enum LoanPeriod {
+  WEEKLY
+  BI_WEEKLY
+  MONTHLY
+  QUARTERLY
+}
+
+/// Unit for a loan's term length.
+enum LoanTermUnit {
+  MONTHS
+  YEARS
+}
+
+/// A loan you track by hand: typed payment, term, and remaining balance.
+model Loan {
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name             String
+  bank             String
+  period           LoanPeriod
+  /// First payment date. Later payments follow `period` until the term ends.
+  startDate        DateTime
+  termLength       Int
+  termUnit         LoanTermUnit
+  /// Payment amount for one period.
+  amortization     Decimal
+  /// How much is left to pay. Updated by you when you make a payment.
+  remainingBalance Decimal
+  notes            String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([userId])
 }
 
 model CreditCardDebt {

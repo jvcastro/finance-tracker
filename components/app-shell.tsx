@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import {
+  IconBuildingBank,
   IconLayoutDashboard,
   IconSettings,
   IconTrendingDown,
@@ -35,6 +36,12 @@ const nav = [
     label: "Expenses",
     shortLabel: "Spend",
     icon: IconTrendingDown,
+  },
+  {
+    href: "/loans",
+    label: "Loan Tracker",
+    shortLabel: "Loans",
+    icon: IconBuildingBank,
   },
   {
     href: "/settings",
